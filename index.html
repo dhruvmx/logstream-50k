@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" /><title>LogStream 50K · Observer</title
+  ><meta name="viewport" content="width=device-width, initial-scale=1" /><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #0e141c;
+      color: #dee9f2;
+      font: 15px system-ui;
+      margin: 0 auto;
+      padding: 2vw;
+      max-width: 1440px;
+    }
+    header,
+    nav,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0 auto 0 0;
+      font-size: 25px;
+      letter-spacing: -1px;
+    }
+    b {
+      color: #6cdbfc;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      padding: 10px;
+      color: inherit;
+      background: #1d2736;
+      border: 1px solid #41566c;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    input {
+      cursor: text;
+      flex: 1;
+      min-width: 125px;
+    }
+    button:hover {
+      border-color: #8cd6f5;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    nav {
+      margin: 14px 0;
+    }
+    #stats {
+      display: flex;
+      gap: 3vw;
+      flex-wrap: wrap;
+      margin: 18px 0;
+      color: #bac9de;
+      font: 14px monospace;
+    }
+    #view {
+      height: clamp(235px, 56vh, 1280px);
+      background: #101a25;
+      overflow: auto;
+      border: 1px solid #40516b;
+      overflow-anchor: none;
+    }
+    #space {
+      position: relative;
+      min-width: 735px;
+    }
+    #rows {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      will-change: transform;
+    }
+    .log-row {
+      height: 26px;
+      font: 14px/26px monospace;
+      white-space: pre;
+      overflow: hidden;
+      padding-left: 12px;
+      border-bottom: 1px solid #182636;
+      color: #c8daee;
+    }
+    .WARN {
+      color: #ffcc73;
+    }
+    .ERROR {
+      color: #ff8996;
+    }
+    .DEBUG {
+      color: #9cacc5;
+    }
+    .selected {
+      background: #283e58;
+      box-shadow: inset 4px 0 #79e5ff;
+    }
+    mark {
+      background: #ffe294;
+      color: #101a25;
+    }
+    footer {
+      margin: 12px 0;
+      color: #b1c1d4;
+    }
+    #latest {
+      margin-left: auto;
+      background: #71dff6;
+      color: #102539;
+    }
+    canvas {
+      width: 135px;
+      height: 35px;
+    }
+    #state {
+      color: #70e9b0;
+    }
+    #empty {
+      margin: 24px;
+    }
+    small {
+      color: #b2c6d7;
+    }
+  </style>
+  <header>
+    <h1>≋ LogStream <b>50K</b></h1>
+    <small>Errors / sec · 60s</small
+    ><canvas
+      id="spark"
+      width="270"
+      height="70"
+      aria-label="Errors per second"
+    ></canvas
+    ><button id="pause">Pause</button>
+  </header>
+  <div id="stats"></div>
+  <nav>
+    <select id="level" aria-label="Log level">
+      <option>All levels</option>
+      <option>INFO</option>
+      <option>WARN</option>
+      <option>ERROR</option>
+      <option>DEBUG</option></select
+    ><input
+      type="search"
+      placeholder="Find text, e.g. cache"
+      aria-label="Find text"
+      id="search"
+    /><span id="matches"></span><button id="prev">Previous match</button
+    ><button id="next">Next match</button>
+  </nav>
+  <div id="view" tabindex="0" aria-label="Virtual log viewer">
+    <div id="space"><div id="rows"></div></div>
+    <div id="empty" hidden>No records for this level yet.</div>
+  </div>
+  <footer>
+    <span id="state"></span> · Synthetic stream · 25/s
+    <button id="latest">Jump to latest ↓</button>
+  </footer>
+  <script src="generator.js"></script>
+  <script src="app.js"></script>
+</html>
